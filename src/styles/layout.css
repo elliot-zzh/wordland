@@ -1,78 +1,73 @@
-body {
-  margin: auto;
-  padding: 20px;
-  max-width: calc(65ch + 40px);
-}
-main {
-  min-height: 90vh;
-}
-textarea {
-  width: 100%;
-}
-input {
-  border-radius: 7px;
-  margin: 5px;
-  margin-left: 0px;
-  padding: 5px;
-  padding-left: 8px;
-}
-table {
-  width: 100%;
-}
-blockquote {
-  border-width: 0px;
-  border-left-width: 2px;
-  padding: 1px 0px 1px 10px;
-}
-blockquote p {
-  margin: 5px;
-}
-nav {
-  border-radius: 8px;
-  transition: all 180ms cubic-bezier(0.45, 0.05, 0.55, 0.95);
-}
-nav a {
-  display: inline-block;
-  margin: 3px;
-  margin-top: 5px;
-  margin-bottom: 5px;
-}
-footer {
-  margin-top: 70px;
-  margin-bottom: 50px;
-}
-p {
-  margin-block: 1em;
-}
-h1,
-h2 {
-  font-weight: 700;
-}
-h1 {
-  font-size: 2em;
-  margin-block: 0.67em;
-}
-h2 {
-  font-size: 1.5em;
-  margin-block: 0.83em;
-}
-ol,
-ul {
-  margin-block: 1em;
-  padding-inline-start: 40px;
-}
-ol {
-  list-style-type: decimal;
-}
-ul {
-  list-style-type: disc;
-}
-hr {
-  box-sizing: content-box;
-  border: 1px inset gray;
-}
-input {
-  font: 1rem Arial;
-  color: black;
-  background-color: white;
+@layer base {
+  body {
+    margin: auto;
+    padding: 20px;
+    max-width: calc(65ch + 40px);
+  }
+  main {
+    min-height: 90vh;
+  }
+  textarea {
+    width: 100%;
+  }
+  input {
+    border-radius: 7px;
+    margin: 5px;
+    margin-left: 0px;
+    padding: 5px;
+    padding-left: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: black;
+    background-color: white;
+  }
+  table {
+    width: 100%;
+  }
+  blockquote {
+    border-width: 0px;
+    border-left-width: 2px;
+    padding: 1px 0px 1px 10px;
+  }
+  blockquote p {
+    margin: 5px;
+  }
+  nav {
+    border-radius: 8px;
+    transition: all 180ms cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  footer {
+    margin-top: 70px;
+    margin-bottom: 50px;
+  }
+  p {
+    margin-block: 1em;
+  }
+  h1,
+  h2 {
+    font-weight: 700;
+  }
+  h1 {
+    font-size: 2em;
+    margin-block: 0.67em;
+  }
+  h2 {
+    font-size: 1.5em;
+    margin-block: 0.83em;
+  }
+  ol,
+  ul {
+    margin-block: 1em;
+    padding-inline-start: 40px;
+  }
+  ol {
+    list-style-type: decimal;
+  }
+  ul {
+    list-style-type: disc;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid #d1d5db;
+  }
 }

@@ -3,26 +3,22 @@ import HeaderLink from './HeaderLink.astro'
 ---
 
 <header>
-  <nav class="shadow-lg">
-    <div class="flex items-center w-fit p-0.75 pl-2.5 pr-2">
-      <HeaderLink href="/" title="主页" class="icon-[tabler--tent]" />
-      <HeaderLink
-        href="/words"
-        title="文章列表"
-        class="icon-[tabler--notebook]"
-      />
+  <nav class="shadow-lg" aria-label="主导航">
+    <div class="flex items-center w-fit py-0.5 pl-1.5 pr-1 sm:pl-2 sm:pr-1.5">
+      <HeaderLink href="/" title="主页" icon="icon-[tabler--home]" />
+      <HeaderLink href="/words" title="文章列表" icon="icon-[tabler--book-2]" />
       <HeaderLink
         href="/authors"
         title="作者列表"
-        class="icon-[tabler--snowman]"
+        icon="icon-[tabler--users]"
       />
       <HeaderLink
         href="/declarations"
         title="法律声明"
-        class="icon-[tabler--scale]"
+        icon="icon-[tabler--scale]"
       />
-      <HeaderLink href="/write" title="投稿" class="icon-[tabler--mail]" />
-      <HeaderLink href="/rss" title="RSS订阅" class="icon-[tabler--rss]" />
+      <HeaderLink href="/write" title="投稿" icon="icon-[tabler--mail]" />
+      <HeaderLink href="/rss" title="RSS订阅" icon="icon-[tabler--rss]" />
     </div>
   </nav>
 </header>
@@ -31,6 +27,44 @@ import HeaderLink from './HeaderLink.astro'
   header {
     margin: 0em 0 1.6em;
   }
+
+  nav {
+    border-radius: 8px;
+    background-color: var(--sand-yellow);
+    background-image: linear-gradient(
+      135deg,
+      var(--dark-sea-blue) 0%,
+      var(--sea-blue) 42%,
+      var(--sea-blue) 75%,
+      var(--light-sea-blue) 75%,
+      var(--light-sea-blue) 79%,
+      var(--very-light-sea-blue) 82%,
+      var(--sand-yellow) 82%,
+      var(--sand-yellow) 100%
+    );
+    background-size: 110% 100%;
+    background-repeat: no-repeat;
+    background-position: 0px 0px;
+    color: white;
+    transition: background-position 180ms cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+
+  @media (min-width: 640px) {
+    nav {
+      background-image: linear-gradient(
+        135deg,
+        var(--dark-sea-blue) 0%,
+        var(--sea-blue) 38%,
+        var(--sea-blue) 52%,
+        var(--light-sea-blue) 52%,
+        var(--light-sea-blue) 58%,
+        var(--very-light-sea-blue) 66%,
+        var(--sand-yellow) 66%,
+        var(--sand-yellow) 100%
+      );
+      background-size: 110% 200%;
+    }
+  }
 </style>
 
 <script>
@@ -38,12 +72,12 @@ import HeaderLink from './HeaderLink.astro'
     return window.matchMedia('(pointer:fine)').matches
   }
 
-  const nav = document.querySelector('nav') as HTMLElement
-  if (isPC()) {
+  const nav = document.querySelector('header nav') as HTMLElement | null
+  if (nav && isPC()) {
     nav.addEventListener('mousemove', (e) => {
       const rect = nav.getBoundingClientRect()
-      let x = e.clientX - rect.left - 600
-      x = Math.min(Math.max(x * 0.2, -50), 0)
+      let x = e.clientX - rect.left - rect.width
+      x = Math.min(Math.max(x * 0.12, -36), 0)
       nav.style.backgroundPosition = `${x}px 0px`
     })
     nav.addEventListener('mouseleave', () => {

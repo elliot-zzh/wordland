@@ -4,27 +4,36 @@
     sans-serif;
   --mono-more: Verdana, var(--mono-basic);
 }
-time {
-  font-style: italic;
-}
-body {
-  font-family: var(--mono-basic);
-  text-align: left;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-a:hover {
-  text-decoration: underline;
-}
-blockquote {
-  font-style: italic;
-  font-size: 0.98em;
-}
-nav a {
-  font-size: 21px;
-  font-weight: bold;
-}
-footer,
-footer * {
-  text-align: center;
+@layer base {
+  time {
+    font-style: italic;
+  }
+  body {
+    font-family: var(--mono-basic);
+    font-size: 16.5px;
+    line-height: 1.75;
+    letter-spacing: 0.015em;
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    line-height: 1.35;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  blockquote {
+    font-style: italic;
+    font-size: 0.98em;
+  }
+  footer,
+  footer * {
+    text-align: center;
+  }
 }

@@ -11,52 +11,57 @@
   --light-sand-yellow: #fff9c5;
 }
 
-body {
-  background-color: white;
-  color: var(--dark-gray);
+@layer base {
+  body {
+    background-color: white;
+    color: var(--dark-gray);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  strong,
+  b {
+    color: var(--very-dark-gray);
+  }
+  a {
+    color: var(--sea-blue);
+  }
+  input {
+    border: 2px solid var(--very-dark-gray);
+    transition: all 0.08s ease-in-out;
+  }
+  input:focus {
+    outline: 0px;
+  }
+  nav {
+    background-image: linear-gradient(
+      135deg,
+      var(--dark-sea-blue) 0%,
+      var(--sea-blue) 38%,
+      var(--sea-blue) 52%,
+      var(--light-sea-blue) 52%,
+      var(--light-sea-blue) 58%,
+      var(--very-light-sea-blue) 66%,
+      var(--sand-yellow) 66%,
+      var(--sand-yellow) 100%
+    );
+    background-size: 110% 200%;
+    color: white;
+  }
+  blockquote {
+    border: solid var(--gray);
+    color: var(--very-dark-gray);
+  }
+  footer {
+    opacity: 0.9;
+  }
 }
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-strong,
-b {
-  color: var(--very-dark-gray);
-}
-a {
-  color: var(--sea-blue);
-}
-input {
-  border: 2px solid var(--very-dark-gray);
-  transition: all 0.08s ease-in-out;
-}
-input:focus {
-  outline: 0px;
-}
-nav {
-  background-image: linear-gradient(
-    135deg,
-    var(--dark-sea-blue) 0%,
-    var(--sea-blue) 38%,
-    var(--sea-blue) 52%,
-    var(--light-sea-blue) 52%,
-    var(--light-sea-blue) 58%,
-    var(--very-light-sea-blue) 66%,
-    var(--sand-yellow) 66%,
-    var(--sand-yellow) 100%
-  );
-  background-size: 110% 200%;
-  color: white;
-}
-blockquote {
-  border: solid var(--gray);
-  color: var(--very-dark-gray);
-}
-footer {
-  opacity: 0.9;
-}
-span.badge {
-  background-color: var(--sea-blue);
+
+@layer components {
+  span.badge {
+    background-color: var(--sea-blue);
+  }
 }
