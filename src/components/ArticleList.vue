@@ -50,7 +50,7 @@
     <a
       v-if="mode === 'Simple'"
       href="/words"
-      class="pushable all-articles-link hover:shadow-xl transition duration-240 flex m-auto mt-8.25 mb-18.25 items-center justify-center w-fit rounded-card py-1.25 pl-3.5 pr-2 hover:py-1.75 hover:pl-4 hover:pr-2.5 text-very-dark-gray"
+      class="pushable all-articles-link hover:shadow-xl transition duration-240 flex m-auto mt-8.25 mb-18.25 items-center justify-center w-fit rounded-card py-1.25 pl-3 pr-2.5 hover:pl-2.75 hover:py-1.75 text-very-dark-gray"
     >
       <span>全部文章</span>
       <span
